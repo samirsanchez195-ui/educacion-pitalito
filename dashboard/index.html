@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitalito Lee y Aprende — Dashboard Municipal de Implementación y Seguimiento</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="rgba(255,255,255,0.14)" />
+            <path d="M8 11.5C8 10.67 8.67 10 9.5 10H16.5C17.33 10 18 10.67 18 11.5V26C18 25.17 17.33 24.5 16.5 24.5H9.5C8.67 24.5 8 23.83 8 23V11.5Z" fill="#fff" fill-opacity="0.92"/>
+            <path d="M28 11.5C28 10.67 27.33 10 26.5 10H19.5C18.67 10 18 10.67 18 11.5V26C18 25.17 18.67 24.5 19.5 24.5H26.5C27.33 24.5 28 23.83 28 23V11.5Z" fill="#E8A96B"/>
+            <circle cx="23" cy="15.5" r="1.5" fill="#0F4C3A"/>
+            <path d="M10.5 14H15.5M10.5 17H15.5M10.5 20H14" stroke="#0F4C3A" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Pitalito Lee y Aprende</strong>
+          <span>Alcaldía · Secretaría de Educación</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sf-card">
+          <div class="sf-label">Estado de implementación</div>
+          <div class="sf-progress-row">
+            <span id="sidebarExecPct">0%</span>
+            <span class="sf-muted" id="sidebarExecLabel">0/6 productos</span>
+          </div>
+          <div class="progress-track dark">
+            <div class="progress-fill amber" id="sidebarExecBar" style="width: 0%"></div>
+          </div>
+          <div class="sf-meta">Estudio base: Diciembre 2026</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="menuToggle" type="button" aria-label="Abrir menú">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="page-heading">
+            <span class="eyebrow" id="pageEyebrow">Observatorio y Consola de Gestión</span>
+            <h1 id="pageTitle">Resumen Ejecutivo</h1>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="scenario-switcher" role="group" aria-label="Escenario presupuestal">
+            <button type="button" class="seg-btn" data-scenario="basico">Básico</button>
+            <button type="button" class="seg-btn active" data-scenario="intermedio">Intermedio ★</button>
+            <button type="button" class="seg-btn" data-scenario="integral">Integral</button>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" id="btnDataMenu" title="Importar / Exportar seguimiento">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Datos</span>
+          </button>
+
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint" title="Imprimir o guardar en PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Imprimir / PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Watermark Banner when Demo Mode is active -->
+      <div class="demo-banner hidden" id="demoBanner" role="status">
+        <div class="demo-banner-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong>VISTA PREVIA DEMOSTRATIVA (DATOS SIMULADOS):</strong>
+            Los valores de KPI mostrados en el Observatorio son ejemplos ilustrativos para visualizar gráficos y brechas. <em>No constituyen resultados reales de Pitalito.</em>
+          </div>
+          <button type="button" class="btn btn-xs btn-banner" id="btnExitDemo">Volver a línea base oficial</button>
+        </div>
+      </div>
+
+      <main class="content" id="viewContainer" tabindex="-1"></main>
+
+      <footer class="app-footer">
+        <div>
+          <strong>Proyecto Técnico Institucional: Pitalito Lee y Aprende</strong> · Municipio de Pitalito, Huila · Documento base: <em>Estudio pedagógico de viabilidad lectora, alfabetización digital y acceso al conocimiento</em> (44 págs., Dic. 2026).
+        </div>
+        <div class="footer-note">
+          Cifras oficiales diferenciadas de metas de planeación. Los datos individuales de menores no se exponen (Ley 1581 de 2012).
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Tooltip for SVG charts -->
+  <div class="chart-tooltip hidden" id="chartTooltip" role="tooltip"></div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h2 id="modalTitle">Acción</h2>
+        <button type="button" class="icon-btn" id="modalClose" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
