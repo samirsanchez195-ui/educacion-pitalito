@@ -13,6 +13,10 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dashboard
 
 Y abrir `http://127.0.0.1:8765/`.
 
+## Despliegue (Vercel / GitHub Pages)
+- **Vercel:** El archivo [`vercel.json`](vercel.json) configura automáticamente `"framework": null` y `"outputDirectory": "dashboard"` para servir el dashboard directamente en la raíz `/` sin paso de build. (Si configuraste manualmente `Root Directory` en Vercel, déjalo vacío / en `.` o usa `dashboard`.)
+- **GitHub Pages:** El archivo [`index.html`](index.html) en la raíz redirige automáticamente a `./dashboard/index.html`.
+
 ## Módulos incluidos
 1. **Resumen Ejecutivo** — Cifras oficiales verificadas (16 IE oficiales, 160 sedes, 25.835 estudiantes oficiales, 6.075 modelos flexibles y 2.885 equipos rurales).
 2. **Territorio y Población** — Mapa esquemático de referencia (cabecera urbana y 8 corregimientos rurales), 5 grupos de edad (5–17 años), muestra preliminar y matriz de estratificación.
